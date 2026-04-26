@@ -1,71 +1,63 @@
-// Tokens do design "Sons of Gods" mapeados pra um tema do Material UI.
-// Referência: planilha-geral.jsx → const tok = { ... }
 import { createTheme } from '@mui/material/styles';
 
-// ─── Tokens cru ────────────────────────────────────────────────
 export const tokens = {
-  bg:        '#FAFAF7',
-  bgMuted:   '#F2F0EA',
-  paper:     '#FFFFFF',
-  ink:       '#0E0E0E',
-  ink2:      '#2A2A2A',
-  muted:     '#6B6B6B',
-  line:      '#E6E3DC',
-  line2:     '#D9D5CC',
-  accent:    '#8B1E1E',
-  accentSoft:'#F6E8E8',
-  gold:      '#B08A3E',
+  bg:         '#0D0906',
+  bgMuted:    '#161008',
+  paper:      '#1E1610',
+  ink:        '#F0E8D8',
+  ink2:       '#C8B898',
+  muted:      '#7A6E60',
+  line:       '#2A2218',
+  line2:      '#3A3025',
+  accent:     '#C09A30',
+  accentSoft: '#1E1608',
+  gold:       '#D4AA48',
 
-  // Cores de panteão (ponto colorido na lista)
   pantheon: {
-    'Nórdico':      '#2E5C8A',
-    'Grego':        '#B08A3E',
-    'Egípcio':      '#8B6F2A',
-    'Japonês':      '#8B1E1E',
-    'Iorubá':       '#4A6B3A',
-    'Asteca':       '#A14A2E',
-    'Celta':        '#3D6B5C',
-    'Mesopotâmico': '#6B4A7A',
-    'Mesopot.':     '#6B4A7A',
-    '—':            '#6B6B6B',
+    'Nórdico':      '#5882C4',
+    'Grego':        '#C09A30',
+    'Egípcio':      '#C4882A',
+    'Japonês':      '#C83840',
+    'Iorubá':       '#58A060',
+    'Asteca':       '#C46040',
+    'Celta':        '#48A08C',
+    'Mesopotâmico': '#9870C8',
+    'Mesopot.':     '#9870C8',
+    '—':            '#7A6E60',
   },
 
-  // Cores por raridade do inventário
   rarity: {
-    'comum':    { bg: '#F2F0EA', fg: '#6B6B6B', ring: '#D9D5CC' },
-    'raro':     { bg: '#E8EEF6', fg: '#2E5C8A', ring: '#B8C8DC' },
-    'épico':    { bg: '#F1E8F6', fg: '#6B4A7A', ring: '#D4BEDF' },
-    'lendário': { bg: '#FBF3DC', fg: '#8B6F2A', ring: '#E8D49A' },
+    'comum':    { bg: '#181208', fg: '#7A6E60', ring: '#2A2218' },
+    'raro':     { bg: '#0A1220', fg: '#5882C4', ring: '#182040' },
+    'épico':    { bg: '#140A22', fg: '#9870C8', ring: '#221440' },
+    'lendário': { bg: '#201408', fg: '#C09A30', ring: '#382010' },
   },
 
-  // Cores por status do personagem
   status: {
-    'ativo':      { bg: '#E8F3EB', fg: '#2E6B3A' },
-    'aposentado': { bg: '#F2F0EA', fg: '#6B6B6B' },
-    'novo':       { bg: '#E8EEF6', fg: '#2E5C8A' },
-    'lendário':   { bg: '#FBF3DC', fg: '#8B6F2A' },
-    'caído':      { bg: '#F6E8E8', fg: '#8B1E1E' },
+    'ativo':      { bg: '#0E1E0E', fg: '#58A866' },
+    'aposentado': { bg: '#181208', fg: '#7A6E60' },
+    'novo':       { bg: '#0A1020', fg: '#5878C4' },
+    'lendário':   { bg: '#201408', fg: '#C09A30' },
+    'caído':      { bg: '#200A0A', fg: '#C84848' },
   },
 };
 
-// ─── Helpers reutilizáveis ─────────────────────────────────────
-export const hatch = (c1 = '#ECE8DF', c2 = '#F6F3EC') =>
+export const hatch = (c1 = '#2A2218', c2 = '#1A1208') =>
   `repeating-linear-gradient(45deg, ${c1} 0 1px, ${c2} 1px 10px)`;
 
 export const heroBackdrop = `
-  radial-gradient(circle at 20% 30%, rgba(139,30,30,0.18) 0%, transparent 45%),
-  radial-gradient(circle at 80% 60%, rgba(176,138,62,0.22) 0%, transparent 50%),
-  linear-gradient(135deg, #1a1a1a 0%, #2a2420 50%, #1a1a1a 100%)
+  radial-gradient(circle at 20% 30%, rgba(192,154,48,0.18) 0%, transparent 45%),
+  radial-gradient(circle at 80% 60%, rgba(200,56,64,0.14) 0%, transparent 50%),
+  linear-gradient(135deg, #0D0906 0%, #1A1208 50%, #0D0906 100%)
 `;
 
-// ─── Tema MUI ──────────────────────────────────────────────────
 const theme = createTheme({
   palette: {
-    mode: 'light',
+    mode: 'dark',
     background: { default: tokens.bg, paper: tokens.paper },
-    primary:    { main: tokens.ink,    contrastText: tokens.paper },
-    secondary:  { main: tokens.accent, contrastText: tokens.paper },
-    error:      { main: tokens.accent },
+    primary:    { main: tokens.accent, contrastText: '#0D0906' },
+    secondary:  { main: tokens.gold,   contrastText: '#0D0906' },
+    error:      { main: '#C84848' },
     warning:    { main: tokens.gold },
     text:       { primary: tokens.ink, secondary: tokens.muted },
     divider:    tokens.line,
@@ -103,11 +95,11 @@ const theme = createTheme({
 
   shadows: [
     'none',
-    '0 1px 2px rgba(14,14,14,0.04)',
-    '0 2px 4px rgba(14,14,14,0.06)',
-    '0 4px 8px rgba(14,14,14,0.08)',
-    '0 6px 16px -10px rgba(14,14,14,0.18)',
-    ...Array(20).fill('0 12px 32px -16px rgba(14,14,14,0.24)'),
+    '0 1px 2px rgba(0,0,0,0.4)',
+    '0 2px 4px rgba(0,0,0,0.5)',
+    '0 4px 8px rgba(0,0,0,0.6)',
+    '0 6px 16px -10px rgba(0,0,0,0.7)',
+    ...Array(20).fill('0 12px 32px -16px rgba(0,0,0,0.8)'),
   ],
 
   components: {
@@ -134,17 +126,22 @@ const theme = createTheme({
         outlined: {
           borderColor: tokens.line2,
           color: tokens.ink2,
-          '&:hover': { borderColor: tokens.ink, background: 'transparent', color: tokens.ink },
+          '&:hover': { borderColor: tokens.ink, background: 'rgba(240,232,216,0.06)', color: tokens.ink },
         },
         contained: {
           backgroundColor: tokens.ink,
-          color: tokens.paper,
-          '&:hover': { backgroundColor: '#000' },
+          color: tokens.bg,
+          '&:hover': { backgroundColor: tokens.ink2 },
+        },
+        containedPrimary: {
+          backgroundColor: tokens.accent,
+          color: '#0D0906',
+          '&:hover': { backgroundColor: tokens.gold },
         },
         containedSecondary: {
-          backgroundColor: tokens.accent,
-          color: tokens.paper,
-          '&:hover': { backgroundColor: '#6E1717' },
+          backgroundColor: tokens.gold,
+          color: '#0D0906',
+          '&:hover': { backgroundColor: '#E8C060' },
         },
       },
     },
@@ -153,6 +150,7 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundImage: 'none',
+          backgroundColor: tokens.paper,
           border: `1px solid ${tokens.line}`,
           borderRadius: 16,
         },
@@ -165,6 +163,7 @@ const theme = createTheme({
           backgroundColor: tokens.paper,
           border: `1px solid ${tokens.line}`,
           borderRadius: 16,
+          backgroundImage: 'none',
         },
       },
     },
@@ -186,19 +185,26 @@ const theme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          backgroundColor: tokens.paper,
+          backgroundColor: tokens.bgMuted,
           fontFamily: 'Inter, system-ui, sans-serif',
           fontSize: 13,
+          color: tokens.ink,
           '& fieldset': { borderColor: tokens.line },
           '&:hover fieldset': { borderColor: tokens.line2 },
-          '&.Mui-focused fieldset': { borderColor: tokens.ink, borderWidth: 1 },
+          '&.Mui-focused fieldset': { borderColor: tokens.accent, borderWidth: 1 },
         },
+        input: { color: tokens.ink },
+      },
+    },
+    MuiInputLabel: {
+      styleOverrides: {
+        root: { color: tokens.muted, '&.Mui-focused': { color: tokens.accent } },
       },
     },
     MuiTabs: {
       styleOverrides: {
         root: { minHeight: 48 },
-        indicator: { backgroundColor: tokens.ink, height: 2 },
+        indicator: { backgroundColor: tokens.accent, height: 2 },
       },
     },
     MuiTab: {
@@ -220,6 +226,7 @@ const theme = createTheme({
         root: {
           borderColor: tokens.line,
           fontFamily: 'Inter, system-ui, sans-serif',
+          color: tokens.ink,
         },
         head: {
           fontFamily: 'JetBrains Mono, ui-monospace, monospace',
@@ -235,6 +242,59 @@ const theme = createTheme({
     MuiDivider: {
       styleOverrides: {
         root: { borderColor: tokens.line },
+      },
+    },
+    MuiDrawer: {
+      styleOverrides: {
+        paper: {
+          backgroundColor: tokens.paper,
+          borderColor: tokens.line,
+          backgroundImage: 'none',
+        },
+      },
+    },
+    MuiBottomNavigation: {
+      styleOverrides: {
+        root: {
+          backgroundColor: tokens.paper,
+          backgroundImage: 'none',
+        },
+      },
+    },
+    MuiBottomNavigationAction: {
+      styleOverrides: {
+        root: {
+          color: tokens.muted,
+          '&.Mui-selected': { color: tokens.accent },
+        },
+      },
+    },
+    MuiToggleButton: {
+      styleOverrides: {
+        root: {
+          color: tokens.ink2,
+          borderColor: tokens.line,
+          '&.Mui-selected': {
+            backgroundColor: tokens.ink,
+            color: tokens.bg,
+            '&:hover': { backgroundColor: tokens.ink2 },
+          },
+          '&:hover': { backgroundColor: 'rgba(240,232,216,0.06)' },
+        },
+      },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          backgroundColor: tokens.paper,
+          backgroundImage: 'none',
+          border: `1px solid ${tokens.line2}`,
+        },
+      },
+    },
+    MuiDialogTitle: {
+      styleOverrides: {
+        root: { color: tokens.ink },
       },
     },
   },

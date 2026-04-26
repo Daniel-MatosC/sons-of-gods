@@ -8,6 +8,7 @@ const items = [
   { id: 'personagens', label: 'Personagens', icon: '◈', to: '/admin/personagens'  },
   { id: 'players',     label: 'Players',     icon: '✦', to: '/admin/players'      },
   { id: 'premiar',     label: 'Premiar',     icon: '✚', to: '/admin/premiar'      },
+  { id: 'monetario',   label: 'Monetário',   icon: '⬡', to: '/admin/monetario'    },
   { id: 'eventos',     label: 'Eventos',     icon: '◐', to: '/admin/eventos'      },
   { id: 'emblemas',    label: 'Emblemas',    icon: '⬢', to: '/admin/emblemas'     },
 ];
@@ -44,7 +45,7 @@ export default function AdminSidebar({ onNavigate }) {
                   px: 1.75, py: 1.4, mb: 0.5,
                   borderRadius: 1,
                   background: isActive ? tokens.ink : 'transparent',
-                  color: isActive ? tokens.paper : tokens.ink,
+                  color: isActive ? tokens.bg : tokens.ink,
                   fontSize: 12, fontWeight: 700,
                   letterSpacing: 1, textTransform: 'uppercase',
                   cursor: 'pointer',
@@ -56,13 +57,16 @@ export default function AdminSidebar({ onNavigate }) {
                   sx={{
                     width: 22, height: 22, borderRadius: 0.5,
                     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                    background: isActive ? 'rgba(255,255,255,0.12)' : tokens.bgMuted,
+                    background: isActive ? 'rgba(13,9,6,0.15)' : tokens.bgMuted,
                     fontSize: 11,
+                    color: it.id === 'monetario' && !isActive ? tokens.gold : 'inherit',
                   }}
                 >
                   {it.icon}
                 </Box>
-                {it.label}
+                <Box component="span" sx={{ color: it.id === 'monetario' && !isActive ? tokens.gold : 'inherit' }}>
+                  {it.label}
+                </Box>
               </Box>
             )}
           </NavLink>
@@ -73,7 +77,7 @@ export default function AdminSidebar({ onNavigate }) {
         <Box sx={{ fontSize: 9, color: tokens.muted, letterSpacing: 1, fontFamily: 'JetBrains Mono, monospace', fontWeight: 700 }}>
           LOGADO COMO
         </Box>
-        <Box sx={{ fontWeight: 600, mt: 0.25 }}>Mestre Narrador</Box>
+        <Box sx={{ fontWeight: 600, mt: 0.25, color: tokens.ink }}>Mestre Narrador</Box>
       </Box>
     </Box>
   );

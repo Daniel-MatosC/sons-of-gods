@@ -195,99 +195,101 @@ export default function PlanilhaGeral() {
   );
 }
 
-// ─── Desktop: tabela 7 colunas ──────────────────────────────────
+// ─── Desktop: tabela com moedas ──────────────────────────────────
 function DesktopTable({ rows, onClick }) {
-  const cols = '60px 1.2fr 1.4fr 90px 1.2fr 120px 40px';
+  const cols = '50px 1fr 1.3fr 70px 1fr 100px 100px 90px 80px 36px';
   return (
     <Card sx={{ overflow: 'hidden' }}>
-      <Box
-        sx={{
-          display: 'grid', gridTemplateColumns: cols, alignItems: 'center',
-          py: 1.75, px: 3,
-          background: tokens.bgMuted, borderBottom: `1px solid ${tokens.line}`,
-          fontFamily: 'JetBrains Mono, monospace', fontSize: 10, letterSpacing: 2,
-          color: tokens.muted, fontWeight: 700,
-        }}
-      >
-        <Box>#</Box>
-        <Box>PLAYER</Box>
-        <Box>PERSONAGEM</Box>
-        <Box sx={{ textAlign: 'right' }}>NÍVEL</Box>
-        <Box>PROGENITOR</Box>
-        <Box>STATUS</Box>
-        <Box />
+      <Box sx={{ overflowX: 'auto' }}>
+        <Box
+          sx={{
+            display: 'grid', gridTemplateColumns: cols, alignItems: 'center',
+            py: 1.75, px: 3, minWidth: 900,
+            background: tokens.bgMuted, borderBottom: `1px solid ${tokens.line}`,
+            fontFamily: 'JetBrains Mono, monospace', fontSize: 10, letterSpacing: 2,
+            color: tokens.muted, fontWeight: 700,
+          }}
+        >
+          <Box>#</Box>
+          <Box>PLAYER</Box>
+          <Box>PERSONAGEM</Box>
+          <Box sx={{ textAlign: 'right' }}>NÍVEL</Box>
+          <Box>PROGENITOR</Box>
+          <Box>STATUS</Box>
+          <Box sx={{ textAlign: 'right', color: tokens.gold }}>⬡ DRACMAS</Box>
+          <Box sx={{ textAlign: 'right', color: '#5882C4' }}>◆ DIAMANTES</Box>
+          <Box sx={{ textAlign: 'right', color: '#C84848' }}>◆ RUBIS</Box>
+          <Box />
+        </Box>
+
+        {rows.length === 0 && <EmptyState />}
+
+        {rows.map((r, i) => {
+          const st = tokens.status[r.status];
+          const dot = tokens.pantheon[r.pantheon] || tokens.muted;
+          return (
+            <Box
+              key={`${r.player}-${r.char}`}
+              onClick={() => onClick(r.char)}
+              sx={{
+                display: 'grid', gridTemplateColumns: cols, alignItems: 'center',
+                py: 1.75, px: 3, minWidth: 900,
+                borderBottom: i === rows.length - 1 ? 'none' : `1px solid ${tokens.line}`,
+                cursor: 'pointer',
+                background: i % 2 === 0 ? tokens.paper : `${tokens.bgMuted}88`,
+                transition: 'background-color .12s, transform .12s',
+                '&:hover': { background: `${tokens.accentSoft}cc`, transform: 'translateX(2px)' },
+                '&:hover .chevron': { color: tokens.accent, transform: 'translateX(3px)' },
+              }}
+            >
+              <Box sx={{ fontSize: 11, color: tokens.muted, fontFamily: 'JetBrains Mono, monospace', fontWeight: 600 }}>
+                {String(i + 1).padStart(3, '0')}
+              </Box>
+              <Box sx={{ fontSize: 13, fontWeight: 600, color: tokens.ink2 }}>{r.player}</Box>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0 }}>
+                <CharThumb width={34} height={38} />
+                <Box sx={{ minWidth: 0 }}>
+                  <Box sx={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 17, fontWeight: 600, lineHeight: 1.1 }}>
+                    {r.char}
+                  </Box>
+                  <Box sx={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 9, color: tokens.muted, letterSpacing: 0.5, mt: 0.25, textTransform: 'uppercase' }}>
+                    {r.pantheon}
+                  </Box>
+                </Box>
+              </Box>
+              <Box sx={{ textAlign: 'right' }}>
+                <Box sx={{ display: 'inline-flex', alignItems: 'baseline', gap: 0.5 }}>
+                  <Box sx={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 9, color: tokens.muted, fontWeight: 500 }}>LV</Box>
+                  <Box sx={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 22, fontWeight: 600, color: r.level >= 30 ? tokens.accent : tokens.ink, letterSpacing: '-0.5px' }}>
+                    {r.level}
+                  </Box>
+                </Box>
+              </Box>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+                <Box sx={{ width: 8, height: 8, borderRadius: '50%', background: dot, flexShrink: 0, boxShadow: `0 0 0 2px ${dot}33` }} />
+                <Box sx={{ fontSize: 13, color: tokens.ink, fontWeight: 500, fontStyle: r.parent === '—' ? 'italic' : 'normal' }}>
+                  {r.parent}
+                </Box>
+              </Box>
+              <Box>
+                <Chip label={r.status} sx={{ background: st.bg, color: st.fg, height: 20, fontSize: 9, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase' }} />
+              </Box>
+              <Box sx={{ textAlign: 'right', fontFamily: 'JetBrains Mono, monospace', fontSize: 12, fontWeight: 700, color: tokens.gold }}>
+                {(r.dracmas || 0).toLocaleString('pt-BR')}
+              </Box>
+              <Box sx={{ textAlign: 'right', fontFamily: 'JetBrains Mono, monospace', fontSize: 12, fontWeight: 700, color: '#5882C4' }}>
+                {(r.diamantes || 0).toLocaleString('pt-BR')}
+              </Box>
+              <Box sx={{ textAlign: 'right', fontFamily: 'JetBrains Mono, monospace', fontSize: 12, fontWeight: 700, color: '#C84848' }}>
+                {(r.rubis || 0).toLocaleString('pt-BR')}
+              </Box>
+              <Box className="chevron" sx={{ textAlign: 'right', color: tokens.muted, fontSize: 18, transition: 'all .15s' }}>
+                <ChevronRightIcon fontSize="small" />
+              </Box>
+            </Box>
+          );
+        })}
       </Box>
-
-      {rows.length === 0 && <EmptyState />}
-
-      {rows.map((r, i) => {
-        const st = tokens.status[r.status];
-        const dot = tokens.pantheon[r.pantheon] || tokens.muted;
-        return (
-          <Box
-            key={`${r.player}-${r.char}`}
-            onClick={() => onClick(r.char)}
-            sx={{
-              display: 'grid', gridTemplateColumns: cols, alignItems: 'center',
-              py: 2, px: 3,
-              borderBottom: i === rows.length - 1 ? 'none' : `1px solid ${tokens.line}`,
-              cursor: 'pointer',
-              background: i % 2 === 0 ? tokens.paper : 'rgba(242,240,234,0.4)',
-              transition: 'background-color .12s, transform .12s',
-              '&:hover': { background: tokens.accentSoft, transform: 'translateX(2px)' },
-              '&:hover .chevron': { color: tokens.accent, transform: 'translateX(3px)' },
-            }}
-          >
-            <Box sx={{ fontSize: 11, color: tokens.muted, fontFamily: 'JetBrains Mono, monospace', fontWeight: 600 }}>
-              {String(i + 1).padStart(3, '0')}
-            </Box>
-            <Box sx={{ fontSize: 13, fontWeight: 600, color: tokens.ink2 }}>{r.player}</Box>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0 }}>
-              <CharThumb width={36} height={40} />
-              <Box sx={{ minWidth: 0 }}>
-                <Box sx={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 18, fontWeight: 600, lineHeight: 1.1 }}>
-                  {r.char}
-                </Box>
-                <Box sx={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: tokens.muted, letterSpacing: 0.5, mt: 0.25, textTransform: 'uppercase' }}>
-                  {r.pantheon}
-                </Box>
-              </Box>
-            </Box>
-            <Box sx={{ textAlign: 'right' }}>
-              <Box sx={{ display: 'inline-flex', alignItems: 'baseline', gap: 0.5 }}>
-                <Box sx={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: tokens.muted, fontWeight: 500 }}>LV</Box>
-                <Box sx={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 24, fontWeight: 600, color: r.level >= 30 ? tokens.accent : tokens.ink, letterSpacing: '-0.5px' }}>
-                  {r.level}
-                </Box>
-              </Box>
-            </Box>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-              <Box
-                sx={{
-                  width: 10, height: 10, borderRadius: '50%',
-                  background: dot, flexShrink: 0,
-                  boxShadow: `0 0 0 2px ${dot}22`,
-                }}
-              />
-              <Box sx={{ fontSize: 13, color: tokens.ink, fontWeight: 500, fontStyle: r.parent === '—' ? 'italic' : 'normal' }}>
-                {r.parent}
-              </Box>
-            </Box>
-            <Box>
-              <Chip
-                label={r.status}
-                sx={{
-                  background: st.bg, color: st.fg, height: 22,
-                  fontSize: 10, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase',
-                }}
-              />
-            </Box>
-            <Box className="chevron" sx={{ textAlign: 'right', color: tokens.muted, fontSize: 18, transition: 'all .15s' }}>
-              <ChevronRightIcon fontSize="small" />
-            </Box>
-          </Box>
-        );
-      })}
     </Card>
   );
 }
@@ -305,46 +307,37 @@ function MobileCards({ rows, onClick }) {
             key={`${r.player}-${r.char}`}
             onClick={() => onClick(r.char)}
             sx={{
-              p: 1.5, cursor: 'pointer',
-              display: 'grid', gridTemplateColumns: '56px 1fr auto', columnGap: 1.5, rowGap: 0.75,
-              gridTemplateAreas: `
-                "thumb name  level"
-                "thumb player level"
-                "thumb parent level"
-                "badge badge  badge"
-              `,
+              p: 1.75, cursor: 'pointer',
               transition: 'background-color .12s',
               '&:hover': { background: tokens.bgMuted },
             }}
           >
-            <Box sx={{ gridArea: 'thumb' }}><CharThumb width={48} height={54} sx={{ borderRadius: 1 }} /></Box>
-            <Box sx={{ gridArea: 'name', fontFamily: 'Cormorant Garamond, serif', fontSize: 17, fontWeight: 600, lineHeight: 1.1 }}>
-              {r.char}
-            </Box>
-            <Box sx={{ gridArea: 'player', fontSize: 11, color: tokens.muted }}>
-              <Box component="span" sx={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 9, letterSpacing: 1, color: tokens.line2, textTransform: 'uppercase', mr: 0.75 }}>
-                por
+            <Box sx={{ display: 'grid', gridTemplateColumns: '52px 1fr auto', columnGap: 1.5, rowGap: 0.5, mb: 1.25 }}>
+              <Box sx={{ gridRow: '1 / 4' }}><CharThumb width={48} height={54} sx={{ borderRadius: 1 }} /></Box>
+              <Box sx={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 17, fontWeight: 600, lineHeight: 1.1 }}>{r.char}</Box>
+              <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gridRow: '1 / 3' }}>
+                <Box sx={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 9, color: tokens.muted, fontWeight: 700 }}>LV</Box>
+                <Box sx={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 22, fontWeight: 600, lineHeight: 1, color: r.level >= 30 ? tokens.accent : tokens.ink }}>
+                  {r.level}
+                </Box>
               </Box>
-              {r.player}
-            </Box>
-            <Box sx={{ gridArea: 'parent', display: 'flex', alignItems: 'center', gap: 0.75, fontSize: 12 }}>
-              <Box sx={{ width: 8, height: 8, borderRadius: '50%', background: dot }} />
-              <Box component="span" sx={{ color: tokens.ink }}>{r.parent}</Box>
-            </Box>
-            <Box sx={{ gridArea: 'level', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-              <Box sx={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 9, color: tokens.muted, fontWeight: 700 }}>LV</Box>
-              <Box sx={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 22, fontWeight: 600, lineHeight: 1, color: r.level >= 30 ? tokens.accent : tokens.ink }}>
-                {r.level}
+              <Box sx={{ fontSize: 11, color: tokens.muted }}>
+                <Box component="span" sx={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 9, letterSpacing: 1, color: tokens.line2, textTransform: 'uppercase', mr: 0.75 }}>por</Box>
+                {r.player}
+              </Box>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, fontSize: 12 }}>
+                <Box sx={{ width: 7, height: 7, borderRadius: '50%', background: dot }} />
+                <Box component="span" sx={{ color: tokens.ink }}>{r.parent}</Box>
               </Box>
             </Box>
-            <Chip
-              label={r.status}
-              sx={{
-                gridArea: 'badge', justifySelf: 'start',
-                background: st.bg, color: st.fg, height: 20,
-                fontSize: 9, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase',
-              }}
-            />
+            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap', pt: 1.25, borderTop: `1px solid ${tokens.line}` }}>
+              <Chip label={r.status} sx={{ background: st.bg, color: st.fg, height: 18, fontSize: 9, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase' }} />
+              <Box sx={{ ml: 'auto', display: 'flex', gap: 1.5, fontFamily: 'JetBrains Mono, monospace', fontSize: 11, fontWeight: 700 }}>
+                <Box sx={{ color: tokens.gold }}>⬡ {(r.dracmas || 0).toLocaleString('pt-BR')}</Box>
+                <Box sx={{ color: '#5882C4' }}>◆ {(r.diamantes || 0).toLocaleString('pt-BR')}</Box>
+                <Box sx={{ color: '#C84848' }}>◆ {(r.rubis || 0).toLocaleString('pt-BR')}</Box>
+              </Box>
+            </Box>
           </Card>
         );
       })}

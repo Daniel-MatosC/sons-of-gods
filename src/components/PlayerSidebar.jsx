@@ -1,5 +1,6 @@
 import { Box, Button, Avatar } from '@mui/material';
 import LogoutIcon from '@mui/icons-material/Logout';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import { NavLink } from 'react-router-dom';
 import { tokens, hatch } from '../theme';
 import BrandMark from './BrandMark';
@@ -42,7 +43,7 @@ export default function PlayerSidebar({ onNavigate }) {
                   px: 2, py: 1.5, mb: 0.75,
                   borderRadius: 1,
                   background: isActive ? tokens.ink : 'transparent',
-                  color: isActive ? tokens.paper : tokens.ink,
+                  color: isActive ? tokens.bg : tokens.ink,
                   fontSize: 12, fontWeight: 700,
                   letterSpacing: 1.2, textTransform: 'uppercase',
                   cursor: 'pointer',
@@ -54,7 +55,7 @@ export default function PlayerSidebar({ onNavigate }) {
                   sx={{
                     width: 24, height: 24, borderRadius: 0.5,
                     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                    background: isActive ? 'rgba(255,255,255,0.12)' : tokens.bgMuted,
+                    background: isActive ? 'rgba(13,9,6,0.15)' : tokens.bgMuted,
                     fontSize: 12,
                   }}
                 >
@@ -65,12 +66,45 @@ export default function PlayerSidebar({ onNavigate }) {
             )}
           </NavLink>
         ))}
+
+        {/* Adicionar Player — separador */}
+        <Box sx={{ my: 1.5, borderTop: `1px solid ${tokens.line}` }} />
+        <NavLink to="/players/novo" onClick={onNavigate} style={{ textDecoration: 'none' }}>
+          {({ isActive }) => (
+            <Box
+              sx={{
+                display: 'flex', alignItems: 'center', gap: 1.75,
+                px: 2, py: 1.5,
+                borderRadius: 1,
+                border: `1px solid ${isActive ? tokens.accent : tokens.line2}`,
+                background: isActive ? tokens.accentSoft : 'transparent',
+                color: isActive ? tokens.accent : tokens.ink2,
+                fontSize: 12, fontWeight: 700,
+                letterSpacing: 1.2, textTransform: 'uppercase',
+                cursor: 'pointer',
+                transition: 'all .12s',
+                '&:hover': { border: `1px solid ${tokens.accent}`, color: tokens.accent, background: tokens.accentSoft },
+              }}
+            >
+              <Box
+                sx={{
+                  width: 24, height: 24, borderRadius: 0.5,
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                  background: tokens.bgMuted, fontSize: 14,
+                }}
+              >
+                +
+              </Box>
+              Adicionar Player
+            </Box>
+          )}
+        </NavLink>
       </Box>
 
       <Box sx={{ p: 2, borderTop: `1px solid ${tokens.line}`, display: 'flex', alignItems: 'center', gap: 1.25 }}>
-        <Avatar sx={{ width: 32, height: 32, background: hatch('#D9D5CC', '#ECE8DF') }}>{' '}</Avatar>
+        <Avatar sx={{ width: 32, height: 32, background: hatch(), border: `1px solid ${tokens.line2}` }}>{' '}</Avatar>
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Box sx={{ fontSize: 12, fontWeight: 600 }}>Jogador</Box>
+          <Box sx={{ fontSize: 12, fontWeight: 600, color: tokens.ink }}>Jogador</Box>
           <Box sx={{ fontSize: 10, color: tokens.muted }}>@usuario</Box>
         </Box>
       </Box>
@@ -81,9 +115,9 @@ export default function PlayerSidebar({ onNavigate }) {
           variant="outlined"
           startIcon={<LogoutIcon sx={{ fontSize: 14 }} />}
           sx={{
-            borderColor: tokens.accent, color: tokens.accent,
+            borderColor: '#C84848', color: '#C84848',
             fontSize: 11, fontWeight: 700, letterSpacing: 1.5,
-            '&:hover': { background: tokens.accent, color: tokens.paper, borderColor: tokens.accent },
+            '&:hover': { background: '#200A0A', color: '#E86060', borderColor: '#E86060' },
           }}
         >
           SAIR
